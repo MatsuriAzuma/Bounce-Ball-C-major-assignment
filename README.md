@@ -5,9 +5,13 @@
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)
 ![Language](https://img.shields.io/badge/language-C99-00599C?logo=c&logoColor=white)
 [![License](https://img.shields.io/badge/license-MIT-3DA639)](LICENSE)
-[![Code size](https://img.shields.io/badge/code-499%20lines-lightgrey)](bounce_ball.c)
+[![Code size](https://img.shields.io/badge/code-501%20lines-lightgrey)](bounce_ball.c)
 
 没有图形库、没有第三方依赖，整个游戏就是一块 `char[23][61]` —— 每帧把边框、砖块、挡板和球写进这张字符表，再一次性盖到屏幕上。
+
+<p align="center">
+  <img src="assets/gameplay.png" width="720" alt="游戏画面：4 排砖块、挡板与飞行中的小球">
+</p>
 
 ## 📖 简介
 
@@ -15,7 +19,7 @@
 
 写这个项目的目的是把 C 语言里散落的知识点串成一个能跑的东西：二维数组、指针传参、结构化的循环、宏、以及 Windows 控制台 API。
 
-整个程序是**单一翻译单元（single translation unit）**：499 行全部写在 `bounce_ball.c` 一个文件里，没有拆成多个模块、没有自己的头文件、也没有额外的 `.c` 需要一起编译。除了 `stdio.h`、`windows.h`、`conio.h`、`time.h` 这四个系统头文件，它不依赖任何东西。
+整个程序是**单一翻译单元（single translation unit）**：501 行全部写在 `bounce_ball.c` 一个文件里，没有拆成多个模块、没有自己的头文件、也没有额外的 `.c` 需要一起编译。除了 `stdio.h`、`windows.h`、`conio.h`、`time.h` 这四个系统头文件，它不依赖任何东西。
 
 ## ✨ 特性
 
@@ -50,6 +54,13 @@
 | `D` / `→` | 挡板右移 |
 | `Space` | 开始游戏 / 结算后重开 |
 | `Q` / `Esc` | 退出 |
+
+## 🖼️ 画面
+
+| 主页面 | 结算页面 |
+| :---: | :---: |
+| <img src="assets/menu.png" width="430" alt="主页面"> | <img src="assets/gameover.png" width="430" alt="结算页面"> |
+| 空格开始，Q / Esc 退出 | 在游戏画面上叠一个框，背后保留最后一帧 |
 
 ## 🔧 实现要点
 
@@ -105,6 +116,7 @@ if (ballTick >= ballRefresh)
 ```
 .
 ├── bounce_ball.c    # 全部实现
+├── assets/          # README 配图
 ├── README.md
 └── LICENSE
 ```
